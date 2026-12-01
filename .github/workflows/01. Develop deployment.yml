@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   linter:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest # self-hosted
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,7 +30,7 @@ jobs:
         run: uv run ruff check .
 
   sonar-scan-dev:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest # self-hosted
     environment: Develop
     outputs:
       sonar_scan_status: ${{ job.status }}
@@ -102,7 +102,7 @@ jobs:
       
   build-and-push-image:
     needs: ["linter","sonar-scan-dev"]
-    runs-on: self-hosted
+    runs-on: ubuntu-latest # self-hosted
 
     steps:
     - uses: actions/checkout@v7
@@ -141,7 +141,7 @@ jobs:
 
   deploy-dev:
     needs: build-and-push-image
-    runs-on: self-hosted
+    runs-on: ubuntu-latest # self-hosted
     environment: Develop
     concurrency:
       group: deploy-develop
